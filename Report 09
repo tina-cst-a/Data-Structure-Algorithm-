@@ -1,0 +1,17 @@
+#include <stdio.h>
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50};
+    int low = 0, high = 4, mid, key = 40;
+
+    while (low <= high) {
+        mid = (low + high) / 2;
+        if (arr[mid] == key) {
+            printf("Found %d at index %d\n", key, mid);
+            return 0;
+        } else if (arr[mid] < key) low = mid + 1;
+        else high = mid - 1;
+    }
+    printf("Not found\n");
+    return 0;
+}
