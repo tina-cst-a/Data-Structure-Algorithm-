@@ -1,16 +1,14 @@
-#include <iostream>
-using namespace std;
-
+#include <stdio.h>
 int main() {
     float a, b;
-    cout << "Enter two numbers: ";
-    cin >> a >> b;
-
-    cout << "Addition: " << a + b << endl;
-    cout << "Subtraction: " << a - b << endl;
-    cout << "Multiplication: " << a * b << endl;
-    if (b != 0) cout << "Division: " << a / b << endl;
-    else cout << "Division: Error (Divide by zero)" << endl;
-
-    return 0;
-} 
+    printf("Enter two numbers: ");
+    scanf("%f %f", &a, &b);
+     printf("Addition = %.2f\n", a + b);
+    printf("Subtraction = %.2f\n", a - b);
+    printf("Multiplication = %.2f\n", a * b);
+    if (b != 0)
+        printf("Division = %.2f\n", a / b);
+    else
+        printf("Division by zero is not possible.\n");
+        return 0;
+        }
