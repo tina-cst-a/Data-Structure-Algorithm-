@@ -1,21 +1,21 @@
-#include <iostream>
-using namespace std;
-
-int stack[5], top = -1;
-
+#include <stdio.h>
+#define MAX 5
+int stack[MAX], top = -1;
 void push(int val) {
-    if (top >= 4) cout << "Stack Overflow\n";
-    else stack[++top] = val;
+    if (top == MAX - 1) printf("Stack Overflow\n");
+    else {
+        stack[++top] = val;
+        printf("Pushed: %d\n", val);
+    }
 }
-
 void pop() {
-    if (top < 0) cout << "Stack Underflow\n";
-    else cout << "Popped: " << stack[top--] << endl;
+    if (top == -1) printf("Stack Underflow\n");
+    else printf("Popped: %d\n", stack[top--]);
 }
-
 int main() {
-    push(10); push(20); push(30);
+    push(10);
+    push(20);
+    push(30);
     pop();
-    cout << "Top element: " << stack[top] << endl;
     return 0;
 }
